@@ -2,6 +2,19 @@
 
 [简体中文](./README.zh-CN.md)
 
+> [!IMPORTANT]
+> **This plugin is no longer maintained.** Use Yazi's built-in Trash instead. The installation and configuration instructions below are kept for users of older Yazi versions.
+
+## Migrating to Yazi's built-in Trash
+
+Yazi [v26.8.15](https://github.com/sxyazi/yazi/releases/tag/v26.8.15) added a built-in Trash view for Linux, macOS, and Windows. You can browse and preview trashed files, restore selected items, and empty the Trash. See [Yazi PR #4144](https://github.com/sxyazi/yazi/pull/4144).
+
+1. Upgrade to Yazi v26.8.15 or later.
+2. Remove the `require("trashbox"):setup(...)` block from `init.lua` and any keybindings that call `plugin trashbox` from `keymap.toml`.
+3. Press `g` then `t` to open the built-in Trash. Press uppercase `O` inside the Trash to choose **Restore selected files** or **Empty trash bin**.
+
+Yazi's built-in Trash does not clear items by age. On Linux, [`trash-cli`](https://github.com/andreafrancia/trash-cli) can permanently delete items older than 30 days with `trash-empty 30`. See the [age-based cleanup examples in `recycle-bin.yazi`](https://github.com/uhs-robert/recycle-bin.yazi/blob/fe48a02778574b59ea15e289895f896a4e7e14eb/README.md#keymap-age-based-delete) for Yazi integration.
+
 A Yazi plugin for browsing and managing Trash / Recycle Bin directly from the main file manager UI.
 
 Supported actions include:
